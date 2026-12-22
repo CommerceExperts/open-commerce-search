@@ -63,7 +63,7 @@ const formSchema = z.object({
       }
       return value
     }),
-  "use-default-config": z.optional(z.coerce.boolean()),
+  "use-default-config": z.optional(z.coerce.boolean<boolean>()),
 })
 
 type GeneralFormProps = {
@@ -78,7 +78,11 @@ export function GeneralForm({ indexConfig }: GeneralFormProps) {
 
   const configParam = searchParams.get(SearchParamsMap.config)
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<
+    z.input<typeof formSchema>,
+    unknown,
+    z.output<typeof formSchema>
+  >({
     resolver: zodResolver(formSchema),
     defaultValues: _.merge(
       {

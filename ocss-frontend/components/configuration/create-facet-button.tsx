@@ -69,8 +69,8 @@ const formSchema = z.object({
       const parsedNumber = Number(value)
       return isNaN(parsedNumber) ? value : parsedNumber
     }),
-  "show-unselected-options": z.optional(z.coerce.boolean()),
-  "multi-select": z.optional(z.coerce.boolean()),
+  "show-unselected-options": z.optional(z.coerce.boolean<boolean>()),
+  "multi-select": z.optional(z.coerce.boolean<boolean>()),
   order: z
     .any()
     .optional()
@@ -82,8 +82,8 @@ const formSchema = z.object({
       return isNaN(parsedNumber) ? value : parsedNumber
     }),
   "value-order": z.optional(z.enum(["COUNT", "ALPHANUM_ASC", "ALPHANUM_DESC"])),
-  excludeFromFacetLimit: z.optional(z.coerce.boolean()),
-  "prefer-variant-on-filter": z.optional(z.coerce.boolean()),
+  excludeFromFacetLimit: z.optional(z.coerce.boolean<boolean>()),
+  "prefer-variant-on-filter": z.optional(z.coerce.boolean<boolean>()),
   "min-facet-coverage": z
     .any()
     .optional()
@@ -129,7 +129,11 @@ export default function CreateFacetButton({
 }: CreateFacetButtonProps) {
   const [dialogOpen, setDialogOpen] = useState(false)
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<
+    z.input<typeof formSchema>,
+    unknown,
+    z.output<typeof formSchema>
+  >({
     resolver: zodResolver(formSchema),
     defaultValues: {
       label: "",
