@@ -87,7 +87,7 @@ public class IntervalFacetCreator extends NestedFacetCreator {
 				long docCount = getDocCount(facetNameBucket);
 				NumericFacetEntryBuilder facetEntry = new NumericFacetEntryBuilder(((NumberResultFilter) facetFilter));
 				facetEntry.currentDocumentCount = docCount;
-				facetEntry.currentVariantCount = (int) docCount;
+				facetEntry.currentVariantCount = docCount;
 				facet.addEntry(createIntervalFacetEntry(facetEntry, (NumberResultFilter) facetFilter, facetConfig, linkBuilder));
 				facet.setAbsoluteFacetCoverage(docCount);
 			}

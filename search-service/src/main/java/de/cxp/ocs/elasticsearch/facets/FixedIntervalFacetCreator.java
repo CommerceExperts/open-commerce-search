@@ -117,7 +117,7 @@ public abstract class FixedIntervalFacetCreator implements CustomFacetCreator {
 				long docCount = getDocCount(facetNameBucket, nestedValueBucketDocCountCorrector);
 				NumericFacetEntryBuilder facetEntry = new NumericFacetEntryBuilder(((NumberResultFilter) facetFilter));
 				facetEntry.currentDocumentCount = docCount;
-				facetEntry.currentVariantCount = (int) docCount;
+				facetEntry.currentVariantCount = docCount;
 				facet.addEntry(createIntervalFacetEntry(facetEntry, (NumberResultFilter) facetFilter, facetConfig, linkBuilder));
 				facet.setAbsoluteFacetCoverage(docCount);
 			}
@@ -145,7 +145,7 @@ public abstract class FixedIntervalFacetCreator implements CustomFacetCreator {
 			long docCount = nestedValueBucketDocCountCorrector != null
 					? nestedValueBucketDocCountCorrector.apply(valueBucket)
 					: valueBucket.getDocCount();
-			currentEntryBuilder.currentVariantCount += (int) valueBucket.getDocCount();
+			currentEntryBuilder.currentVariantCount += valueBucket.getDocCount();
 			currentEntryBuilder.currentDocumentCount += docCount;
 			currentEntryBuilder.upperBound = (Double) valueBucket.getTo();
 			currentEntryBuilder.label = valueBucket.getKeyAsString();

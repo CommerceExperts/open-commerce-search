@@ -25,7 +25,7 @@ public class NumericFacetEntryBuilder {
 	public Number	upperBound;
 
 	public long	currentDocumentCount	= 0;
-	public int	currentVariantCount		= 0;
+	public long	currentVariantCount		= 0;
 
 	public String label = null;
 
